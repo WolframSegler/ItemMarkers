@@ -35,7 +35,6 @@ public final class MarkerFiltersPanel extends UIContainer {
     private static final int btnH = 24;
     private static final int btnW = 100;
     private static final Color nearBlack = new Color(20, 20, 25);
-    private static final String emptyNameFieldTxt = "Ctrl-F to search";
 
     private final UIBuildableAPI target;
     private final TextFieldAPI nameField;
@@ -50,6 +49,8 @@ public final class MarkerFiltersPanel extends UIContainer {
         nameField.setMaxChars(30);
         nameField.setLimitByStringWidth(true);
         nameField.setUndoOnEscape(true);
+        nameField.setHint("Ctrl-F to search");
+        nameField.setColor(base);
         nameField.getPosition().inBL(0f, 0f);
         add(nameField).inTL(pad, pad);
 
@@ -233,19 +234,10 @@ public final class MarkerFiltersPanel extends UIContainer {
 
         if (nameField.hasFocus()) {
             final String current = nameField.getText();
-            final boolean equalsEmptyFieldTxt = current.equals(emptyNameFieldTxt);
 
-            if (!current.equals(MarkerFilters.searchQuery) && !equalsEmptyFieldTxt) {
+            if (!current.equals(MarkerFilters.searchQuery)) {
                 MarkerFilters.searchQuery = current;
                 target.buildUI();
-            } else if (equalsEmptyFieldTxt) {
-                nameField.setText("");
-                nameField.setColor(base);
-            }
-        } else {
-            nameField.setColor(gray);
-            if (nameField.getText().isBlank()) {
-                nameField.setText(emptyNameFieldTxt);
             }
         }
     }
