@@ -1,5 +1,7 @@
 Version 0.2.4
+- Switched to NativeUI v0.5.3, previous versions won't work.
 - Switched to vanilla hint setting for the search field.
+- Added the shortcut 'G' to the "Manage Presets" button.
 
 Version 0.2.3
 - Improved button injector to the intel tab.

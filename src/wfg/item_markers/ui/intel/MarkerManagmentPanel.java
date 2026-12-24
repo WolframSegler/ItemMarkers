@@ -2,7 +2,7 @@ package wfg.item_markers.ui.intel;
 
 import static wfg.native_ui.util.UIConstants.*;
 
-import com.fs.starfarer.api.ui.Fonts;
+import org.lwjgl.input.Keyboard;
 
 import wfg.native_ui.internal.ui.core.UIContainer;
 import wfg.native_ui.ui.core.UIBuildableAPI;
@@ -31,6 +31,7 @@ public final class MarkerManagmentPanel extends UIContainer implements UIBuildab
 
         final Button presetBtn = new Button(150, 28, "Manage Presets", null, (btn) -> new MarkerPresetDialog(grid).show(0.3f, 0.3f));
         presetBtn.setCutStyle(CutStyle.TL_BR);
+        presetBtn.setShortcut(Keyboard.KEY_G);
         add(presetBtn).aboveRight(grid, pad*2);
     }
 }
