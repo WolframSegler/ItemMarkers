@@ -31,7 +31,7 @@ public final class MarkerManagmentPanel extends UIContainer implements UIBuildab
 
         final Button presetBtn = new Button(150, 28, "Manage Presets", null, (btn) -> new MarkerPresetDialog(grid).show(0.3f, 0.3f));
         presetBtn.setCutStyle(CutStyle.TL_BR);
-        presetBtn.setShortcut(Keyboard.KEY_G);
+        presetBtn.setShortcutAndAppendToText(Keyboard.KEY_G);
         add(presetBtn).aboveRight(grid, pad*2);
     }
 }
